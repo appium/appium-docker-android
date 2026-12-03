@@ -1,4 +1,4 @@
-FROM ubuntu:resolute@sha256:2431ef40ba297198424288808116592542a461063c4abe97e2bbe048582b8d49 AS android_img
+FROM ubuntu:resolute@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd AS android_img
 
 #==================
 # General Packages
@@ -48,7 +48,7 @@ RUN wget -O tools.zip https://dl.google.com/android/repository/${SDK_VERSION}.zi
     echo y | sdkmanager "platform-tools" && \
     echo y | sdkmanager "build-tools;$ANDROID_BUILD_TOOLS_VERSION"
 
-FROM ubuntu:resolute@sha256:2431ef40ba297198424288808116592542a461063c4abe97e2bbe048582b8d49
+FROM ubuntu:resolute@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 
 ENV DEBIAN_FRONTEND=noninteractive
 
