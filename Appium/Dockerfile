@@ -93,7 +93,7 @@ ${ANDROID_HOME}/cmdline-tools/tools/bin:\
 ${ANDROID_HOME}/platform-tools:\
 ${ANDROID_HOME}/build-tools
 
-COPY --from=node:26.14.0-slim /usr/local /usr/local
+COPY --from=node:26.15.0-slim /usr/local /usr/local
 
 #===============
 # Create a user
