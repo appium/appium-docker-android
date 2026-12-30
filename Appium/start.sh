@@ -21,8 +21,7 @@ if [ -n "${APPIUM_PLUGINS}" ]; then
 		if [ -n "${plugin}" ]; then
 			echo "Installing Appium plugin: ${plugin}"
 			appium plugin install "${plugin}" || true
-			plugin_name="${plugin%%@*}"
-			use_plugins+=("${plugin_name}")
+			use_plugins+=("${plugin%%@*}")
 		fi
 	done
 	if [ ${#use_plugins[@]} -gt 0 ] && [[ "${APPIUM_ADDITIONAL_PARAMS}" != *"--use-plugins"* ]]; then

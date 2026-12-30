@@ -9,7 +9,13 @@ if [ -n "${ANDROID_DEVICES}" ]; then
 			continue
 		fi
 		match_device="${array_device}"
-		if [[ "${match_device}" != *:* ]]; then
+		if [[ "${match_device}" == \[*\]:* ]]; then
+			:
+		elif [[ "${match_device}" == \[*\] ]]; then
+			match_device="${match_device}:5555"
+		elif [[ "${match_device}" == *:*:* ]]; then
+			match_device="[${match_device}]:5555"
+		elif [[ "${match_device}" != *:* ]]; then
 			match_device="${match_device}:5555"
 		fi
 		if ! printf '%s\n' "${connected_devices}" | grep -Fxq "${match_device}"; then
