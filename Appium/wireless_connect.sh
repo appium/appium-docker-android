@@ -8,7 +8,11 @@ if [ -n "${ANDROID_DEVICES}" ]; then
 		if [ -z "${array_device}" ]; then
 			continue
 		fi
-		if ! printf '%s\n' "${connected_devices}" | grep -Fxq "${array_device}"; then
+		match_device="${array_device}"
+		if [[ "${match_device}" != *:* ]]; then
+			match_device="${match_device}:5555"
+		fi
+		if ! printf '%s\n' "${connected_devices}" | grep -Fxq "${match_device}"; then
 			echo "Connecting to: ${array_device}"
 			adb connect "${array_device}" >/dev/null 2>/dev/null
 			#Give time to finish connection
